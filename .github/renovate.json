@@ -13,7 +13,7 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Pinned npx tool versions in the lint workflow and git hooks",
+      "description": "Pinned pnpm dlx tool versions in the lint workflow and git hooks",
       "managerFilePatterns": [
         "/^\\.github/workflows/lint\\.yml$/",
         "/^\\.githooks/pre-commit$/"

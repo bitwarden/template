@@ -3,6 +3,7 @@ name: Lint
 # Keep the Prettier and CSpell tooling here in sync with the pre-commit linter
 # in .githooks/pre-commit (versions, file globs, and flags) so local commits and
 # CI enforce the same rules. Renovate bumps both together via .github/renovate.json.
+# pnpm is provisioned through corepack (never `npm i -g pnpm`).
 
 on:
   workflow_dispatch:
@@ -13,6 +14,9 @@ on:
 
 permissions:
   contents: read
+
+env:
+  PNPM_VERSION: 12.21.0
 
 jobs:
   format:
@@ -29,8 +33,13 @@ jobs:
         with:
           node-version: 24
 
+      - name: Set up pnpm
+        run: |
+          corepack enable
+          corepack prepare "pnpm@${PNPM_VERSION}" --activate
+
       - name: Check formatting
-        run: npx --yes prettier@3.9.10 --check "**/*.{md,json,json5,yml,yaml}"
+        run: pnpm dlx prettier@3.9.10 --check "**/*.{md,json,json5,yml,yaml}"
 
   spell:
     name: CSpell
@@ -46,5 +55,10 @@ jobs:
         with:
           node-version: 24
 
+      - name: Set up pnpm
+        run: |
+          corepack enable
+          corepack prepare "pnpm@${PNPM_VERSION}" --activate
+
       - name: Check spelling
-        run: npx --yes cspell@10.4.0 --no-progress --gitignore "**/*.md"
+        run: pnpm dlx cspell@10.4.0 --no-progress --gitignore "**/*.md"
