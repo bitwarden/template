@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 env:
-  PNPM_VERSION: 12.21.0
+  PNPM_VERSION: 12.29.0
 
 jobs:
   format:
@@ -40,7 +40,7 @@ jobs:
           corepack prepare "pnpm@${PNPM_VERSION}" --activate
 
       - name: Check formatting
-        run: pnpm dlx prettier@3.9.10 --check "**/*.{md,json,json5,yml,yaml}"
+        run: pnpm dlx prettier@3.10.2 --check "**/*.{md,json,json5,yml,yaml}"
 
   spell:
     name: CSpell
@@ -62,4 +62,4 @@ jobs:
           corepack prepare "pnpm@${PNPM_VERSION}" --activate
 
       - name: Check spelling
-        run: pnpm dlx cspell@10.4.0 --no-progress --gitignore "**/*.md"
+        run: pnpm dlx cspell@10.7.0 --no-progress --gitignore "**/*.md"
