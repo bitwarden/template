@@ -17,8 +17,8 @@ Hooks are opt-in per clone. Enable them once, from the repo root:
 git config set --local include.path "../.gitconfig"
 ```
 
-Running the hook requires [Node.js](https://nodejs.org) (>=18); the tools are fetched on demand via
-`npx`.
+Running the hook requires [Node.js](https://nodejs.org) (>=18) and [pnpm](https://pnpm.io); the tools are
+fetched on demand via `pnpm dlx`.
 
 ## Customizing the linter
 
