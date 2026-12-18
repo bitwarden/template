@@ -17,16 +17,8 @@ Hooks are opt-in per clone. Enable them once, from the repo root:
 git config set --local include.path "../.gitconfig"
 ```
 
-Running the hook requires [Node.js](https://nodejs.org) (>=18) with [pnpm](https://pnpm.io) 12.21.0;
-the tools are fetched on demand via `pnpm dlx`. Activate pnpm through Corepack, pinned to its integrity
-hash so Corepack verifies the download:
-
-```bash
-corepack enable
-corepack prepare pnpm@12.21.0+sha512.66fd8278ee28935ce951792d34367ff3af5c432a2756445823029533835b8da529bbe0be5130afd56ed0713fb8789e47bad82d93bd5ae2fe54b15562d6276ef0 --activate
-```
-
-Node.js 25 and later no longer bundle Corepack, so run `npm install -g corepack` first.
+Running the hook requires [Node.js](https://nodejs.org) (>=18) and [pnpm](https://pnpm.io); the tools are
+fetched on demand via `pnpm dlx`.
 
 ## Customizing the linter
 

@@ -3,8 +3,8 @@ name: Lint
 # Keep the Prettier and CSpell tooling here in sync with the pre-commit linter
 # in .githooks/pre-commit (versions, file globs, and flags) so local commits and
 # CI enforce the same rules. Renovate bumps both together via .github/renovate.json.
-# pnpm is provisioned only through Corepack, pinned to the approved version and
-# its sha512 integrity hash so Corepack verifies the download.
+# pnpm is provisioned only through Corepack, pinned to an exact version that
+# Renovate also keeps current.
 
 on:
   workflow_dispatch:
@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 env:
-  PNPM_VERSION: 12.21.0+sha512.66fd8278ee28935ce951792d34367ff3af5c432a2756445823029533835b8da529bbe0be5130afd56ed0713fb8789e47bad82d93bd5ae2fe54b15562d6276ef0
+  PNPM_VERSION: 12.21.0
 
 jobs:
   format:

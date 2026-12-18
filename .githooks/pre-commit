@@ -9,14 +9,8 @@
 #
 #   git config set --local include.path "../.gitconfig"
 #
-# Requires Node.js (>=18) with pnpm 12.21.0, activated through Corepack and
-# pinned to its integrity hash:
-#
-#   corepack enable
-#   corepack prepare pnpm@12.21.0+sha512.66fd8278ee28935ce951792d34367ff3af5c432a2756445823029533835b8da529bbe0be5130afd56ed0713fb8789e47bad82d93bd5ae2fe54b15562d6276ef0 --activate
-#
-# The tools are fetched on demand via `pnpm dlx`. Node.js 25+ no longer bundles
-# Corepack; run `npm install -g corepack` first.
+# Requires Node.js (>=18) and pnpm; the tools are fetched on demand via
+# `pnpm dlx`.
 
 set -eu
 
